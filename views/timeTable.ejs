@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<%- include('partials/head.ejs', { title: 'TimeTable' }) %>
+
+    <body>
+        <%- include('partials/navbar.ejs',{user: user}) %>
+            <h1>Timetable</h1>
+
+            <div id="days">
+                <% for (let i=0 ; i < 5 ; i++) { %>
+                    <a href="/timetable/<%= days[i]  %>">
+                        <%= days[i] %>
+                    </a>
+                    <% } %>
+            </div>
+            <div id="backToMainPage">
+                <a href="/" id="refererLink">Back To Main page </a>
+
+            </div>
+    </body>
+
+</html>

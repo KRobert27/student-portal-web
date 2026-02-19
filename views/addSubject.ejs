@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include('partials/head.ejs', { title: 'Add Subject' }) %>
+
+    <body>
+        <%- include('partials/navbar.ejs',{user: user}) %>
+            <div class="forms">
+                <form action="/addNewSubject" method="POST" enctype="application/x-www-form-urlencoded">
+                    <label for="subjectID">SubjectID:</label>
+                    <input type="number" id="subjectID" name="subjectID" required min="0"><br><br>
+                    <label for="subjectName">Subject:</label>
+                    <input type="text" id="subjectName" name="subjectName" required><br><br>
+                    <label for="subjectClass">Class:</label>
+                    <input type="number" id="subjectClass" name="subjectClass" required min="0"><br><br>
+                    <label for="numberCourses">Number of Courses:</label>
+                    <input type="number" id="numberCourses" name="numberCourses" required min="0"><br><br>
+                    <label for="numberSeminars">Number of Seminars:</label>
+                    <input type="number" id="numberSeminars" name="numberSeminars" required min="0"><br><br>
+                    <label for="numberLabors">Number of Labors:</label>
+                    <input type="number" id="numberLabors" name="numberLabors" required min="0"><br><br>
+                    <label for="teacherID">TeacherName:</label>
+                    <select id="teacherID" name="teacherID" required>
+                        <% teachers.forEach((teacher)=> { %>
+                            <option value="<%= teacher.UserID %>">
+                                <%= teacher.UserName %>
+                            </option>
+                            <% }) %>
+                    </select>
+                    <br><br>
+                    <button type="submit">Add Subject</button>
+
+                </form>
+                <% if (msg) { %>
+                    <p class="Msg">
+                        <%= msg %>
+                    </p>
+                    <% } %>
+
+            </div>
+
+    </body>
+
+</html>

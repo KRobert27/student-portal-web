@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+
+<%- include('partials/head.ejs', { title: 'Send`' }) %>
+
+    <body>
+        <%- include('partials/navbar.ejs',{user: user}) %>
+
+            <div class="message-container">
+                <% if (userTo) { %>
+                    <h1>Send to: <%= userTo.UserName %>
+                    </h1>
+                    <form action="/inbox/<%= userTo.UserID %>/reply" id="replyForm" method="post"
+                        enctype="application/x-www-form-urlencoded">
+                        <textarea name="replyContent" required></textarea>
+                        <button type="submit" class="reply-button">Send</button>
+                    </form>
+                    <% } else { %>
+                        <p>No message found.</p>
+                        <% } %>
+            </div>
+            <script type="text/javascript" src="/client.js"></script>
+    </body>
+
+</html>

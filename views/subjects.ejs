@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include('partials/head.ejs', { title: 'Subjects' }) %>
+
+    <body>
+
+        <%- include('partials/navbar.ejs',{user: user}) %>
+
+            <h1>Subjects</h1>
+            <% if (subjects.length) { %>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Class</th>
+                            <th>Courses</th>
+                            <th>Seminars</th>
+                            <th>Labors</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% subjects.forEach((subject)=> { %>
+                            <tr class="rows" data-subjectID="<%=subject.SubjectID%>">
+                                <td>
+                                    <%= subject.SubjectID %>
+                                </td>
+                                <td>
+                                    <a href="/subjects/<%=subject.SubjectID%>">
+                                        <%=subject.SubjectName %>
+                                    </a>
+                                </td>
+                                <td>
+                                    <%= subject.SubjectClass %>
+                                </td>
+                                <td class="extra-info">Show more</td>
+                                <td class="extra-info"></td>
+                                <td class="extra-info"></td>
+                            </tr>
+                            <% }) %>
+                    </tbody>
+                </table>
+                <% } else { %>
+                    <p class=" message">No Subjects to show</p>
+                    <% } %>
+                        <script type="text/javascript" src="/client.js"></script>
+    </body>
+
+</html>

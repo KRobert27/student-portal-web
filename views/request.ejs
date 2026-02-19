@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<%- include('partials/head.ejs', { title: 'Request Page' }) %>
+
+    <body>
+        <%- include('partials/navbar.ejs',{user: user}) %>
+            <% if (user && user.Role==='teacher' ) { %>
+                <h1>Make a Request</h1>
+                <p id="delete-msg"></p>
+                <div id="request">
+                    <form id="requestForm">
+                        <label for="requestday">Select the Day:</label>
+                        <select id="requestday" name="requestday" required>
+                            <option value="Monday">Monday</option>
+                            <option value="Tuesday">Tuesday</option>
+                            <option value="Wednesday">Wednesday</option>
+                            <option value="Thursday">Thursday</option>
+                            <option value="Friday">Friday</option>
+                        </select>
+
+                        <label for="requesthour">Select the start Hour:</label>
+                        <select id="requesthour" name="requesthour" required>
+                            <option value="8">8</option>
+                            <option value="10">10</option>
+                            <option value="12">12</option>
+                            <option value="14">14</option>
+                            <option value="16">16</option>
+                            <option value="18">18</option>
+                        </select>
+
+                        <label for="requestsubject">Select the Subject:</label>
+                        <select id="requestsubject" name="requestsubject" required>
+                            <% subjects.forEach((subject)=> { %>
+                                <option value="<%= subject.SubjectID %>">
+                                    <%= subject.SubjectName %>
+                                </option>
+                                <% }) %>
+                        </select>
+                        <label for="requestwant">Want:</label>
+                        <select id="requestwant" name="requestwant" required>
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+
+                        <input type="submit" value="Submit">
+                    </form>
+                </div>
+                <% } %>
+
+                    <h1>Requests</h1>
+
+                    <% if (user && user.Role==='teacher' ) { %>
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Day</th>
+                                    <th>Hour</th>
+                                    <th>Subject</th>
+                                    <th>Want</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <% requests.forEach((request)=> { %>
+                                    <tr>
+                                        <td>
+                                            <%= request.Day %>
+                                        </td>
+                                        <td>
+                                            <%= request.Hour %>
+                                        </td>
+                                        <td>
+                                            <%= request.SubjectName %>
+                                        </td>
+                                        <td>
+                                            <%= request.Want %>
+                                        </td>
+                                        <td>
+                                            <% if (request.Status==='Pending' ) { %>
+                                                <i class="fa-solid fa-spinner fa-2xl" style="color: #FFD43B;"></i>
+                                                <% } else if (request.Status==='Approved' ) { %>
+                                                    <i class="fa-solid fa-check fa-2xl" style="color: #00FF00;"></i>
+                                                    <% } else { %>
+                                                        <i class="fa-solid fa-times fa-2xl" style="color: #FF0000;"></i>
+                                                        <% } %>
+                                        </td>
+
+                                    </tr>
+                            </tbody>
+                            <% }) %>
+                        </table>
+                        <% } else { %>
+                            <% if (user && user.Role==='admin' ) { %>
+                                <% if (requests.length) { %>
+                                    <p id="delete-msg"></p>
+                                    <table>
+                                        <tr>
+                                            <th>Teacher</th>
+                                            <th>Day</th>
+                                            <th>Hour</th>
+                                            <th>Subject</th>
+                                            <th>Want</th>
+                                            <th>Action</th>
+                                        </tr>
+                                        <% requests.forEach((request)=> { %>
+                                            <tr>
+                                                <td>
+                                                    <%= request.UserName %>
+                                                </td>
+                                                <td>
+                                                    <%= request.Day %>
+                                                </td>
+                                                <td>
+                                                    <%= request.Hour %>
+                                                </td>
+                                                <td>
+                                                    <%= request.SubjectName %>
+                                                </td>
+                                                <td>
+                                                    <%= request.Want %>
+                                                </td>
+                                                <td>
+                                                    <button class="accept" data-action="Accepted"
+                                                        data-want="<%= request.Want %>"
+                                                        data-requestid="<%= request.RequestID %>">Accept</button>
+                                                    <button class="reject" data-action="Rejected"
+                                                        data-requestid="<%= request.RequestID %>">Reject</button>
+                                            </tr>
+                                            <% }) %>
+                                    </table>
+                                    <% } else { %>
+                                        <p>No requests to show </p>
+                                        <% } %>
+                                            <% }%>
+                                                <% } %>
+
+                                                    <script type="text/javascript" src="/requestFront.js"></script>
+    </body>
+
+</html>

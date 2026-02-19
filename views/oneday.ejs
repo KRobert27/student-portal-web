@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<%- include('partials/head.ejs', { title: 'TimeTable' }) %>
+
+    <body>
+        <%- include('partials/navbar.ejs',{user: user}) %>
+            <h1>Timetable for: <%= day %>
+            </h1>
+
+            <table id="<%=day%>Table">
+                <tr>
+                    <th>Hours</th>
+                    <th>Subject</th>
+                    <th>Teacher</th>
+                </tr>
+                <% for(let i=8; i <=18; i +=2) { %>
+                    <tr>
+                        <td>
+                            <%= i + '-' + (i + 2) %>
+                        </td>
+                        <% const request=requests.find(req=> req.Hour == i); %>
+                            <td>
+                                <%= request ? request.SubjectName : '' %>
+                            </td>
+                            <td>
+                                <%= request ? request.UserName : '' %>
+                            </td>
+                    </tr>
+                    <% } %>
+            </table>
+            <a href="/timetable" id="refererLink">Back To previous page </a>
+            <script type="text/javascript" src="/requestFront.js"></script>
+    </body>
+
+</html>

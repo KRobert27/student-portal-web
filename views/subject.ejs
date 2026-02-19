@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include('partials/head.ejs', { title: 'Subject' }) %>
+
+    <body>
+
+        <%- include('partials/navbar.ejs',{user: user}) %>
+
+            <% if (subject) { %>
+                <h1>Subject : <%=subject.SubjectName %>
+                </h1>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Class</th>
+                            <th>Courses</th>
+                            <th>Seminars</th>
+                            <th>Labors</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <%= subject.SubjectID %>
+                            </td>
+                            <td>
+                                <%=subject.SubjectName %>
+                            </td>
+                            <td>
+                                <%= subject.SubjectClass %>
+                            </td>
+                            <td>
+                                <%= subject.Courses %>
+                            </td>
+                            <td>
+                                <%= subject.Seminars %>
+                            </td>
+                            <td>
+                                <%= subject.Labors %>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+
+                <div id="studentLink">
+                    <a href="/students/<%= subject.SubjectID%>/viewStudents" class="link">View Students</a>
+                    <% if (isOwner || user.Role==='admin' ) { %>
+                        <a href="/students/<%= subject.SubjectID%>/addStudent" class="link">Add Students</a>
+                </div>
+                <% } %>
+
+                    <% if (files.length) { %>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Files</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% files.forEach((file)=> { %>
+                                    <tr>
+                                        <td>
+                                            <a href="../uploadDir/<%=file.FileName %>" download="<%=file.FileName %>">
+                                                <%=file.FileName %>
+                                            </a>
+                                            <% if (isOwner || user.Role==='admin' ) { %>
+                                                <button class="delete-button" data-fileID="<%=file.FileID %>"
+                                                    data-fileName="<%=file.FileName %>"
+                                                    data-subjectID="<%=file.SubjectID %>">Delete</button>
+                                                <% } %>
+                                        </td>
+                                    </tr>
+                                    <% }) %>
+                            </tbody>
+                        </table>
+                        <% } else { %>
+                            <p class="message">No Files to show</p>
+                            <% } %>
+                                <p id="delete-msg"></p>
+                                <a href="/subjects" id="refererLink">Back To previous page </a>
+
+                                <% if (isOwner || user.Role==='admin' ) { %>
+                                    <div class="forms">
+                                        <form action="/subjects/<%=subject.SubjectID %>/upload" method="POST"
+                                            enctype="multipart/form-data">
+                                            <label for="file">Upload File(s):</label>
+                                            <input type="file" id="file" name="file" multiple required><br><br>
+                                            <button type="submit">Upload</button>
+                                        </form>
+                                        <% if (msg) { %>
+                                            <p class="Msg">
+                                                <%= msg %>
+                                            </p>
+                                            <% } %>
+                                    </div>
+                                    <% } %>
+
+                                        <% } else { %>
+                                            <p class="Msg">Subject does not exist !</p>
+                                            <% } %>
+                                                <script type="text/javascript" src="/client.js"></script>
+    </body>
+
+
+</html>

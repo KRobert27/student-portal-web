@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include('partials/head.ejs', { title: 'Join/Leave' }) %>
+
+    <body>
+        <%- include('partials/navbar.ejs',{user: user}) %>
+            <div class="forms">
+                <form action="/joinOrleaveUser" method="POST" enctype="application/x-www-form-urlencoded">
+                    <label for="subjectID3">SubjectName:</label>
+                    <select id="subjectID3" name="subjectID" required>
+                        <% subjects.forEach((subject)=> { %>
+                            <option value="<%= subject.SubjectID %>">
+                                <%= subject.SubjectName %>
+                            </option>
+                            <% }) %>
+                    </select>
+                    <br><br>
+                    <label for="userID">UserName:</label>
+                    <select id="userID" name="userID" required>
+                        <% users.forEach((user)=> { %>
+                            <option value="<%= user.UserID %>">
+                                <%= user.UserName %>
+                            </option>
+                            <% }) %>
+                    </select>
+                    <br><br>
+                    <label for="joinOrLeave">Join or Leave:</label>
+                    <select name="method">
+                        <option value="Join">Join</option>
+                        <option value="Leave">Leave</option>
+                    </select>
+                    <br><br>
+                    <button type="submit">Join/Leave</button>
+                </form>
+                <% if (msg) { %>
+                    <p class="Msg">
+                        <%= msg %>
+                    </p>
+                    <% } %>
+            </div>
+
+    </body>
+
+</html>

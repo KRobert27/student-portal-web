@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<%- include('partials/head.ejs', { title: 'Students' }) %>
+
+    <body>
+        <%- include('partials/navbar.ejs',{user: user}) %>
+
+            <h1>Users</h1>
+
+            <input type="text" id="search" placeholder="Search By Username" />
+            <p id="delete-msg"></p>
+            <% if (students.length) { %>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>UserName</th>
+                            <th>Role</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% students.forEach((student)=> { %>
+                            <tr class="rowsStudent">
+                                <td class="username">
+                                    <%= student.UserName %>
+                                </td>
+                                <td>
+                                    <%= student.Role %>
+
+                                </td>
+                                <td>
+                                    <button class="add-button" data-subjectID="<%=subjectID %>"
+                                        data-studentID="<%=student.UserID%>">Add</button>
+                                </td>
+                            </tr>
+                            <% }) %>
+                    </tbody>
+                </table>
+                <% } else { %>
+                    <p class=" message">No Students to show</p>
+                    <% } %>
+                        <script type="text/javascript" src="/client.js"></script>
+    </body>
+
+</html>

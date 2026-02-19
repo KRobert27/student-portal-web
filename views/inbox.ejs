@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+
+<%- include('partials/head.ejs', { title: 'Messages' }) %>
+
+    <body>
+        <%- include('partials/navbar.ejs',{user: user}) %>
+
+            <h1>Inbox</h1>
+
+            <% if (messages.length) { %>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>From</th>
+                            <th>Message</th>
+                            <th>SentAt</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% messages.forEach((message)=> { %>
+                            <tr>
+                                <td>
+                                    <%= message.UserName %>
+                                </td>
+                                <td>
+                                    <%= message.Content.substring(0, 25) %>...
+                                        <a href="/inbox/<%= message.MessageID %>" id="replyLink">Read More</a>
+                                </td>
+                                <td>
+                                    <%= message.SentAt %>
+                                </td>
+                                <td>
+                                    <a href="/reply/<%= message.MessageID %>">
+
+                                        <i class=" fa-solid fa-reply fa-xl"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            <% }); %>
+                    </tbody>
+                </table>
+                <% } else { %>
+                    <p>You have no messages.</p>
+                    <% } %>
+
+
+                        <h1>Sent</h1>
+
+                        <% if (sentMessages.length) { %>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>To</th>
+                                        <th>Message</th>
+                                        <th>SentAt</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% sentMessages.forEach((smessage)=> { %>
+                                        <tr>
+                                            <td>
+                                                <%= smessage.UserName %>
+                                            </td>
+                                            <td>
+                                                <%= smessage.Content.substring(0, 25) %>...
+                                                    <a href="/inbox/<%= smessage.MessageID %>" id="replyLink">Read
+                                                        More</a>
+                                            </td>
+                                            <td>
+                                                <%= smessage.SentAt %>
+                                            </td>
+                                        </tr>
+                                        <% }); %>
+                                </tbody>
+                            </table>
+                            <% } else { %>
+                                <p>You have no sent messages.</p>
+                                <% } %>
+
+                                    <script type="text/javascript" src="/client.js"></script>
+    </body>
+
+</html>

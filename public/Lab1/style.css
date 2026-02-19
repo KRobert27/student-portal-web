@@ -1,0 +1,101 @@
+body {
+  background-image: url("https://images.rawpixel.com/image_800/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvdjU0NmJhdGNoMy1teW50LTM0LWJhZGdld2F0ZXJjb2xvcl8xLmpwZw.jpg");
+  background-repeat: repeat-y;
+  background-attachment: scroll;
+  background-position: center;
+  background-size: 100% 40%;
+}
+
+em,p {
+  color: white;
+  background-color: black;
+  text-decoration: underline wavy blanchedalmond;
+}
+
+ul.lamboModelsList {
+  list-style-type: upper-alpha;
+}
+
+ul.luxurySuvsList {
+  list-style-type: upper-roman;
+}
+
+.generalStyle{
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: 900;
+  font-style: italic;
+  text-decoration: double underline;
+}
+section h2 + p {
+  color: brown;
+  font-size: 18px;
+}
+
+a.linkFerrari:visited {
+  color: rgb(1, 40, 12);
+  text-decoration: underline dotted black;
+}
+a.linkFerrari:hover {
+  color: red;
+  text-decoration: underline wavy black;
+}
+a.linkFerrari:active {
+  color: blue;
+  text-decoration: none;
+}
+a.linkLambo:visited {
+  color: purple;
+  text-decoration: underline wavy red;
+}
+a.linkLambo:hover {
+  color: green;
+  text-decoration: underline wavy black;
+}
+a.linkLambo:active {
+  color: yellow;
+  text-decoration: none;
+}
+
+.myfirstDiv {
+  border-style: double;
+  border-color: black;
+  border-width: 10px;
+  padding-bottom: 50px;
+  padding-right: 500px;
+  background-color: white;
+  transition: ease-in-out 3s;
+}
+
+td:first-child, th:first-child {
+  text-align: center;
+}
+
+td:not(:first-child), th:not(:first-child) {
+  text-align: right;
+}
+
+.flexContainer{
+  display: flex;
+  flex-direction: row;
+}
+.flexItem1 {
+  color: red;
+  padding: 35px;
+  background-color: black;
+}
+.flexItem2 {
+  color: rgb(76, 113, 3);
+  padding: 35px;
+  background-color: peru
+}
+.myfirstDiv:hover {
+  background-color: red;
+}
+
+.bheader{
+  text-align: center;
+  font-size: larger;
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: 900;
+  padding: 30px;
+}

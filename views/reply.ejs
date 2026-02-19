@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+
+<%- include('partials/head.ejs', { title: 'Reply' }) %>
+
+    <body>
+        <%- include('partials/navbar.ejs',{user: user}) %>
+
+            <div class="message-container">
+                <% if (message) { %>
+                    <h1>Reply to: <%= message.UserName %>
+                    </h1>
+                    <form action="/inbox/<%= message.UserID %>/reply" id="replyForm" method="post"
+                        enctype="application/x-www-form-urlencoded">
+                        <textarea name="replyContent" required></textarea>
+                        <button type="submit" class="reply-button">Send
+                            Reply</button>
+                    </form>
+                    <% } else { %>
+                        <p>No message found.</p>
+                        <% } %>
+            </div>
+            <script type="text/javascript" src="/client.js"></script>
+    </body>
+
+</html>

@@ -1,0 +1,25 @@
+<div id="navbar">
+    <span><a href="/">Subjects</a></span>
+
+    <% if (user && user.Role !=='admin' ) { %> <span><a href="/mySubjects">My Subjects</a></span>
+        <% } %>
+            <%if (user && user.Role==='admin' ) { %>
+                <span><a href="/addSubject">Add subject</a></span>
+                <span><a href="/joinOrleave">Join/Leave</a></span>
+                <% } %>
+                    <% if ( user) { %>
+                        <span><a href="/timetable">Timetable</a></span>
+                        <span><a href="/inbox">Inbox</a></span>
+                        <% } %>
+                            <% if (user && user.Role !=='student' ) { %>
+                                <span><a href="/requests">Requests</a></span>
+                                <% } %>
+                                    <% if (user) { %>
+                                        <span id="logout"><a href="/logout">Logout</a></span>
+                                        <span id="username">
+                                            <%= user.UserName %>
+                                        </span>
+                                        <% } else { %>
+                                            <span id="login"><a href="/login">Login</a></span>
+                                            <% } %>
+</div>
