@@ -1,6 +1,6 @@
 # Student Timetable Web App
 
-This is a university project for a web programming course. It is a Node.js + Express + EJS application for managing subjects, students, messages, and weekly timetables with role-based access.
+University project for a Web Programming course. This application provides a small academic management system with authentication and role-based access, covering subjects, student enrollment, messaging, and timetable management.
 
 ## Features
 
@@ -12,19 +12,10 @@ This is a university project for a web programming course. It is a Node.js + Exp
 
 ## Tech Stack
 
-### Backend
-- **Runtime:** Node.js (ES modules)
-- **Framework:** Express.js
-- **Database:** MySQL (mysql2)
-- **Authentication:** JWT, bcrypt
-- **File Upload:** multer
-- **Utilities:** body-parser, cookie-parser, morgan, dotenv
-
-### Frontend
-- **Template Engine:** EJS (server-rendered views)
-- **Styling:** CSS
-- **Client Scripts:** Vanilla JavaScript
-- **HTTP Client:** Fetch API
+- Node.js (ES modules)
+- Express + EJS
+- MySQL
+- JWT, bcrypt, multer
 
 ## Requirements
 
@@ -33,28 +24,36 @@ This is a university project for a web programming course. It is a Node.js + Exp
 
 ## Setup
 
-1. Install dependencies:
+1. Clone the repository and navigate to the project directory:
+
+	```bash
+	git clone https://github.com/KRobert27/student-portal-web.git
+	cd krim2255
+	```
+
+2. Install dependencies:
 
 	```bash
 	npm install
 	```
 
-2. Create a `.env` file in the project root:
+3. Create a `.env` file in the project root:
 
 	```env
 	PORT=your_port
 	DB_HOST=your_db_host
 	DB_PORT=your_db_port
+	# DB_NAME must match the database created by db/createTables.sql (default: timeTable)
 	DB_NAME=your_db_name
 	DB_USER=your_db_user
 	DB_PASSWORD=your_password
 	JWT_SECRET=your_secret
 	```
 
-3. Initialize the database:
+4. Initialize the database:
 
 	- Open MySQL Workbench (or any MySQL client).
-	- Run the SQL file: `db/createTables.sql`.
+	- Run the SQL file: `db/createTables.sql` (creates database `timeTable` by default).
 
 ## Run
 
@@ -82,15 +81,15 @@ The seed SQL inserts demo users. Password hash is for password `asd`. Example us
 
 ```
 .
-├─ api/            # JSON APIs for user and request actions
-├─ db/             # DB connection and data access modules
-├─ middlewares/    # Auth and request middleware
-├─ public/         # Static assets (CSS, JS, lab pages)
-├─ routes/         # Express route handlers (pages)
-├─ uploadDir/      # File uploads (created at runtime)
-├─ validators/     # Input validation helpers
-├─ views/          # EJS templates
-├─ index.js        # App entry point
+├─ api/            # REST endpoints (JSON responses)
+├─ db/             # Database access layer (MySQL pool + queries)
+├─ middlewares/    # Express middleware (auth/session checks)
+├─ public/         # Static assets (CSS, client-side JS)
+├─ routes/         # Page routes (EJS render handlers)
+├─ uploadDir/      # Uploaded files (created at runtime)
+├─ validators/     # Request payload validation helpers
+├─ views/          # Server-rendered EJS templates
+├─ index.js        # Application entry point
 └─ package.json
 ```
 
